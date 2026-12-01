@@ -269,7 +269,7 @@ def site_figure(out, ext, F, wins, rows, cfg, sw):
                 f'{sum(r["passes_s60"] for r in rr)}', f'{sug["pass_centres_s60"]} / {sug["pass_centres_s70"]} m']
         for x, v in zip(xs, vals):
             axt.text(x, y, v, fontsize=9.5, color=INK, va="top", transform=axt.transAxes, fontweight="bold" if x == 0 else "normal")
-    fig.text(0.02, 0.955, "All six map-derived windows meet the assumed seating criteria; nominal set-out 2.05 m from the walking edge",
+    fig.text(0.02, 0.955, "All six map-derived windows meet the assumed seating criteria (nominal centre 2.05 m)",
              fontsize=15.5, fontweight="bold", color=GREEN)
     fig.text(0.02, 0.915, "Windows A–F drawn from LandsD iB1000 sheet T11-SW-10C by one stated rule. Orange = 2.0 × 1.0 m seat at the nominal 2.05 m; blue = suggested walking edge "
              "(window side nearest the garden boundary).", fontsize=9.3, color=MUTED)
