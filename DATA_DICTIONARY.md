@@ -28,6 +28,7 @@ Garden frame (A4 site step): origin at the garden's north-west corner, u along t
 | `zone_m` | 14.0 | Each window is searched inside a box this size, centred on its A2 candidate point (the A2 circle diameter) |
 | `window_anchors_uv_m` | A–F | A2 candidate points in the garden frame (u east along the north edge, v south), metres |
 | `s_test_pct` | 70 | Stricter share tested alongside s |
+| `setout_centre_m` | 2.05 | Seat-centre distance used for the set-out drawings: passes at s = 60 % and 70 %, and leaves 0.05 m to the widest corridor |
 
 ### `inputs/variants.csv`
 
@@ -52,7 +53,7 @@ Garden frame (A4 site step): origin at the garden's north-west corner, u along t
 | `a4_offset_rule.csv` | 84 | case (east / north_turned / north_unturned), window_m, centre_from_edge_m, edge_proxy, fits_window, share_min_pct, max_overlap_m2, widths_passed_of_3 |
 | `a4_site_windows.csv` | 6 | window, size_u_m (along the north edge), size_v_m, u0/u1/v0/v1 (garden frame), suggested_edge, side_to_boundary_m, corners_hk1980 |
 | `a4_site_results.csv` | 24 | window, walking_edge, suggested_edge, depth_m, length_m, seat_fits, pass_centres_s60, pass_centres_s70, passes_s60, passes_s70 |
-| `a4_windows_AF.dxf`, `a4_windows_AF.geojson` | 6 + 6 | Window outlines and seat set-out rectangles (centre 2.075 m from the suggested edge), EPSG:2326; open in AutoCAD / QGIS over the iB1000 tile |
+| `a4_windows_AF.dxf`, `a4_windows_AF.geojson` | 6 + 6 | Window outlines and seat set-out rectangles (centre 2.05 m from the suggested edge), EPSG:2326; open in AutoCAD / QGIS over the iB1000 tile |
 | `a3_checks.csv` | 51 | n, check, expected (written by hand before running), observed, status |
 | `run_record.txt` | – | date, environment, results, RESULT line |
 | `versions.txt` | – | python, numpy, matplotlib, platform of the run that wrote `outputs/` |

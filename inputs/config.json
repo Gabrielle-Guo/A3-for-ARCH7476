@@ -70,5 +70,6 @@
     ]
   },
   "window_anchor_note": "Centres of the six A2 candidate circles (A2 Part 1 map), read as fractions of the garden extent and scaled to the iB1000 garden (95.0 x 43.1 m). Zone 14 m = the A2 circle diameter.",
-  "s_test_pct": 70
+  "s_test_pct": 70,
+  "setout_centre_m": 2.05
 }

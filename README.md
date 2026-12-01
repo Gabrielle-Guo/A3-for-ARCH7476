@@ -79,7 +79,7 @@ Python 3.13.18 · numpy 2.5.3 · matplotlib 3.11.2 · Linux x86_64, 1 Dec 2026 (
 - A4, fixed offsets: results are those of A3 wherever the seat fits; S4–S6 do not fit the smaller windows.
 - A4, offset rule: a parallel seat with its centre 2.00–2.15 m from the movement edge passes all three widths at every window size from 4.0 to 7.0 m. If movement runs along the north edge, the same seat (not turned) passes 0–2 of 3.
 - A4, size limits: the workflow needs a window at least 2.65 m deep from the walking edge (2.50 m passes only at 2.00 m, with no margin) and 2.0 m long along it. It sets no maximum: the band ends 3.0 m from the edge, so the maximum is the site's.
-- A4, site windows from iB1000: A 6.8 × 14.0 m, B 11.6 × 6.5 m, C 6.2 × 5.4 m (A3 assumed 6.0 × 6.0 m), D 12.0 × 6.4 m, E 7.6 × 10.1 m, F 6.9 × 9.4 m. All 24 window × walking-edge cases pass: 2.00–2.15 m at s = 60 %, 2.00–2.05 m at s = 70 %. Suggested walking edge (window side nearest the garden boundary): north for A, B, C; south for D, E, F.
+- A4, site windows from iB1000: A 6.8 × 14.0 m, B 11.6 × 6.5 m, C 6.2 × 5.4 m (A3 assumed 6.0 × 6.0 m), D 12.0 × 6.4 m, E 7.6 × 10.1 m, F 6.9 × 9.4 m. All 24 window × walking-edge cases pass: 2.00–2.15 m at s = 60 %, 2.00–2.05 m at s = 70 %. The set-out drawings use 2.05 m, which passes at both values of s and leaves 0.05 m to the widest corridor. Suggested walking edge (window side nearest the garden boundary): north for A, B, C; south for D, E, F.
 
 ## Change an assumption
 

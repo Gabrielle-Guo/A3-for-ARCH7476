@@ -52,7 +52,7 @@ wf.write_csv(OUT / "a4_site_windows.csv", [
     {"window": w["window"], "size_u_m": w["size_u_m"], "size_v_m": w["size_v_m"], "u0": w["u0"], "u1": w["u1"], "v0": w["v0"], "v1": w["v1"],
      "suggested_edge": w["suggested_edge"], "side_to_boundary_m": w["side_to_boundary_m"],
      "corners_hk1980": w["corners_hk1980"]} for w in wins if w["found"]])
-setout = (cfg["offset_rule_centres_m"][1] + cfg["offset_rule_centres_m"][2]) / 2       # 2.075 m, middle of 2.05-2.10
+setout = cfg["setout_centre_m"]          # 2.05 m: passes at s = 60 % and 70 %, 0.05 m clear of the widest corridor
 seats = {w["window"]: sw.seat_in_window(w, w["suggested_edge"], setout, cfg) for w in wins if w["found"]}
 sw.write_geojson(OUT / "a4_windows_AF.geojson", F, wins, seats)
 sw.write_dxf(OUT / "a4_windows_AF.dxf", F, wins, seats)
