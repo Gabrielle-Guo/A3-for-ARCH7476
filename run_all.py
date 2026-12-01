@@ -56,6 +56,8 @@ setout = cfg["setout_centre_m"]          # 2.05 m: passes at s = 60 % and 70 %, 
 seats = {w["window"]: sw.seat_in_window(w, w["suggested_edge"], setout, cfg) for w in wins if w["found"]}
 sw.write_geojson(OUT / "a4_windows_AF.geojson", F, wins, seats)
 sw.write_dxf(OUT / "a4_windows_AF.dxf", F, wins, seats)
+sens = sw.site_sensitivity(ext, F, cfg)          # search box 10 / 14 / 18 m x clearance 0.2 / 0.3 / 0.5 m
+wf.write_csv(OUT / "a4_site_sensitivity.csv", sens)
 
 # 3. checks: 25 A3 hand-calculated checks, grid cross-check of all 36 scenarios, A4 window checks
 checks = wf.internal_checks(cfg, variants, rows)
@@ -90,7 +92,7 @@ lines = [
     "Environment: " + " | ".join(vers),
     f"A3 scenarios: {len(rows)} rows -> outputs/a3_scenarios.csv",
     f"A4 window-size scenarios: {len(wrows)} rows -> outputs/a4_window_size.csv",
-    f"Checks: {n_pass} of {len(log)} PASS (25 A3 hand-calculated + 1 grid cross-check + {len(wchecks)} A4 window-size + {len(schecks)} A4 site)",
+    f"Checks: {n_pass} of {len(log)} PASS (25 A3 internal geometry checks + 1 grid cross-check + {len(wchecks)} A4 window-size + {len(schecks)} A4 site)",
     f"Grid cross-check: {gridc['status']} - {gridc['detail']}",
     "Variants passing all 36 A3 conditions: " + (", ".join(s["variant"] for s in summary if s["passes_all_36_conditions"]) or "none"),
     "A3 sweep (parallel seat, east proxy) passes all three widths at centres: "
@@ -103,8 +105,11 @@ lines = [
     "Site windows (iB1000 T11-SW-10C): " + ", ".join(f"{w['window']} {w['size_u_m']:.1f} x {w['size_v_m']:.1f} m ({w['suggested_edge']})" for w in wins if w["found"]),
     "Site: windows x walking edges that pass: " + f"{sum(r['passes_s60'] for r in site_rows)} of {len(site_rows)} at s = {cfg['s_pct']:.0f} %; "
     + f"{sum(r['passes_s70'] for r in site_rows)} of {len(site_rows)} at s = {cfg['s_test_pct']:.0f} % (range 2.00-2.05 m)",
+    "Site sensitivity (search box x clearance, 9 settings): windows passing on all 4 sides in "
+    + ", ".join(f"{z:g} m / {c:g} m: {sum(1 for r in sens if r['zone_m'] == z and r['clearance_m'] == c and r['sides_pass_s60_of_4'] == 4)} of 6"
+                for c in cfg["sens_clearance_m"] for z in cfg["sens_zone_m"]),
     "Reproduction: " + ("REPRODUCED - " if repro_ok else "NOT REPRODUCED - ") + "; ".join(repro_msgs[:6]),
-    "Key figure: outputs/fig_site_windows.png (Object Card). Window outlines: outputs/a4_windows_AF.dxf / .geojson (EPSG:2326).",
+    "Outputs: outputs/fig_site_windows.png (key figure), outputs/a4_windows_AF.dxf, outputs/a4_windows_AF.geojson (EPSG:2326), outputs/a4_site_results.csv.",
     "These are geometric screening results under assumed inputs, not evidence of pedestrian flow or comfort.",
 ]
 for c in log:

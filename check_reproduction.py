@@ -13,11 +13,12 @@ TABLES = [
     ("a3_scenarios.csv", ("variant", "edge_proxy", "w_m"), NUM, ("passes_rule",)),
     ("a4_window_size.csv", ("rule", "window_m", "variant", "edge_proxy", "w_m"), NUM, ("passes_rule",)),
     ("a4_site_results.csv", ("window", "walking_edge"), ("depth_m", "length_m"), ("pass_centres_s60", "pass_centres_s70", "suggested_edge")),
+    ("a4_site_sensitivity.csv", ("zone_m", "clearance_m", "window"), ("size_u_m", "size_v_m"), ("sides_pass_s60_of_4",)),
 ]
 
 
 def _key(r, cols):
-    return tuple(f"{float(r[c]):.2f}" if c in ("w_m", "window_m") else r[c] for c in cols)
+    return tuple(f"{float(r[c]):.2f}" if c in ("w_m", "window_m", "zone_m", "clearance_m") else r[c] for c in cols)
 
 
 def _load(path, cols):

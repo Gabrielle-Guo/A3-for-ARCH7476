@@ -314,3 +314,24 @@ def site_checks(ext, F, wins, rows, cfg):
         f"2.50 -> {r1}; 2.45 -> {r2 or 'none'}", r1 == [2.0] and not r2)
     add("Site scenarios", "6 windows x 4 walking edges = 24 rows", len(rows), len(rows) == 24)
     return checks
+
+
+def site_sensitivity(ext, F, cfg):
+    """How the window outlines depend on the two drawing assumptions: search box size and mapped-line clearance."""
+    rows = []
+    for clr in cfg["sens_clearance_m"]:
+        c = dict(cfg, clearance_m=clr)
+        grid, B, _ = clear_grid(ext, F, c)
+        for zone in cfg["sens_zone_m"]:
+            cz = dict(c, zone_m=zone)
+            wins = suggest_edges(draw_windows(ext, F, grid, cz), B)
+            res = window_results(wins, cz)
+            for w in wins:
+                if not w["found"]:
+                    rows.append({"zone_m": zone, "clearance_m": clr, "window": w["window"], "size_u_m": "", "size_v_m": "",
+                                 "sides_pass_s60_of_4": 0, "suggested_edge": ""}); continue
+                rr = [r for r in res if r["window"] == w["window"]]
+                rows.append({"zone_m": zone, "clearance_m": clr, "window": w["window"], "size_u_m": w["size_u_m"],
+                             "size_v_m": w["size_v_m"], "sides_pass_s60_of_4": sum(r["passes_s60"] for r in rr),
+                             "suggested_edge": w["suggested_edge"]})
+    return rows

@@ -6,23 +6,28 @@
 
 | Group | Checks | How the expected value was set |
 |---|---|---|
-| A3 structure and known cases | 25 (`n` = 1–25) | Written by hand before running: scenario count, six seat areas, six fit checks, seven hand-calculated band shares / overlaps, three range checks, sweep range, S1 width range |
+| A3 internal geometry checks | 25 (`n` = 1–25) | Set before running: scenario count, six seat areas, six fit checks, seven band shares / overlaps calculated by hand, three range checks, sweep range, S1 width range. Not all 25 are hand calculations; several are structural |
 | Independent re-measurement | 1 (`G`) | All 36 scenarios re-measured by counting 1 cm grid cells (numpy) instead of interval arithmetic. Expected: identical, and S2 / east / w = 1.50 m = 0.30 m² |
-| A4 window-size test | 13 (`W1`–`W13`) | Written by hand before running: row count; W = 6.0 m reproduces A3 exactly under both rules; four 5 × 5 m cases; offset rule at every size; north-edge symmetry; two north-edge limit cases; perpendicular seat never passes all widths |
+| A4 window-size test | 13 (`W1`–`W13`) | Set before running: row count; W = 6.0 m reproduces A3 exactly under both rules; four 5 × 5 m cases; offset rule at every size; north-edge symmetry; two north-edge limit cases; perpendicular seat never passes all widths |
 | A4 site windows | 12 (`S1`–`S12`) | Garden frame angle and extent from the DXF vertex list; coordinate round trip; six windows found, all sides ≥ 2.0 m; **raster-free check** that each window is inside the garden and ≥ 0.23 m from every mapped segment (0.30 m minus half a raster cell); offset range in a 6.0 m window = A3 sweep; s = 70 % range by hand; minimum depths 2.65 m and 2.50 m. Written after a first exploratory run of the window drawing (1 Dec 2026); the seat-test values come from earlier hand calculation |
-| Reproduction | 3 tables | `outputs/a3_scenarios.csv` (36 rows), `outputs/a4_window_size.csv` (504 rows) and `outputs/a4_site_results.csv` (24 rows) compared with `reference/`, tolerance 0.01 |
+| Reproduction | 4 tables | `a3_scenarios.csv` (36 scenarios), `a4_window_size.csv` (504 scenarios), `a4_site_results.csv` (24 window × edge combinations) and `a4_site_sensitivity.csv` (54 rows) compared with `reference/`, tolerance 0.01 |
+
+What the counts mean: the 36 and 504 rows are single evaluations (one placement, one width, one edge). The 84 offset-rule rows and the 24 site rows are **combinations**: each summarises 3 widths, and each site row also sweeps seat positions and tests 2 values of s. They are not comparable to the 36 or 504 scenarios.
 
 ## Recorded runs
 
-| Date | Where | Steps followed | Result |
-|---|---|---|---|
-| 26 Nov 2026 | Linux, Python 3.13.18, numpy 2.5.3, matplotlib 3.11.2 | `python run_all.py` in the repository | 39 of 39 PASS · REPRODUCED |
-| 26 Nov 2026 | Fresh clone into an empty folder, `outputs/` deleted first | README Option B only | 39 of 39 PASS · REPRODUCED; `fig_window_size.png` byte-identical to the committed one (MD5 ef66b125…) |
-| 26 Nov 2026 | Notebook cells executed in an empty folder (embedded-file path, as in Colab without the repository) | Notebook top to bottom | 39 of 39 PASS · REPRODUCED; key figure byte-identical |
-| 1 Dec 2026 | Fresh clone of the public GitHub repository (before the site step) | README Option B | 39 of 39 PASS · REPRODUCED; key figure identical |
-| 1 Dec 2026 | Repository with the A4 site step, Linux, Python 3.13.18 | `python run_all.py` | 51 of 51 PASS · REPRODUCED |
-| To do | Google Colab (author's account) | README Option A | Paste the RESULT line and the section 1 versions here |
-| To do | Week 11 capsule swap: peer's own machine | README only | Peer name, date, RESULT line, or the exact step that failed |
+Three kinds of run are kept apart. Only the third is independent.
+
+| Kind | Date | Where | Version | Result |
+|---|---|---|---|---|
+| 1. Development folder (Claude) | 1 Dec 2026 | Linux, Python 3.13.18, numpy 2.5.3, matplotlib 3.11.2 | working copy | 51 of 51 PASS · REPRODUCED |
+| 1. Development folder (Claude) | 1 Dec 2026 | Notebook cells in an empty folder (embedded files, as in Colab without the repository) | working copy | 51 of 51 PASS · REPRODUCED; key figure byte-identical |
+| 2. Clean copy of the **public** version (Claude) | 1 Dec 2026 | Fresh clone of github.com/Gabrielle-Guo/A3-for-ARCH7476 into an empty folder, `outputs/` deleted, README Option B only | commit c60aca0 | 51 of 51 PASS; 36 / 504 scenarios, 24 site combinations; REPRODUCED; wrote fig_site_windows.png, a4_windows_AF.dxf, a4_windows_AF.geojson, a4_site_results.csv |
+| 2. Clean copy of the **public** version (Claude) | after the final push | same procedure | final commit | recorded in the package's Capsule page |
+| 3. Independent | To do | Google Colab, author's account, README Option A | public | Paste the RESULT line and the section 1 versions here |
+| 3. Independent | To do | Week 11 capsule swap: peer's own machine, README only | public | Peer name, date, RESULT line, or the exact step that failed |
+
+Earlier runs (26 Nov 2026, before the site step) gave 39 of 39 PASS in the same three settings of kind 1 and 2.
 
 ## Failure log
 

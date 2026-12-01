@@ -126,7 +126,7 @@ def pass_range(curve):
 
 
 def internal_checks(cfg, variants, rows):
-    """25 checks. Expected values were written by hand before the code was run."""
+    """25 internal geometry checks (structure, areas, fit, band shares, ranges); expected values set before the code was run."""
     V = {v["variant"]: v for v in variants}
     get = lambda vid, edge, w: next(r for r in rows if r["variant"] == vid and r["edge_proxy"] == edge and abs(r["w_m"] - w) < EPS)
     checks = []
