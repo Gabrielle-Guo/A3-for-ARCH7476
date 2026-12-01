@@ -38,3 +38,15 @@ W10,Offset rule turned to the north edge gives the same result (symmetry),True,T
 W11,"Offset rule NOT turned, north proxy, W = 6.0 m (centre 2.00 m)",0 of 3 (seat y 2.0-4.0: 12.5 % / 25 % / 50 % at w=0.75/1.00/1.50),0,PASS
 W12,"Offset rule NOT turned, north proxy, W = 5.0 m (centre 2.00 m)",1 of 3 (seat y 1.5-3.5: 37.5 % / 50 % / 60 % at w=0.75/1.00/1.50),1,PASS
 W13,"Perpendicular seat, east proxy, centre swept 1.00-5.00 m: positions passing all 3 widths","none (band 1.2 m deep, seat 2.0 m: 60 % at w=0.75 needs the seat to start <= 1.05 m, inside the w=1.50 corridor)",0,PASS
+S1,"Garden frame angle (north edge, iB1000 vertices 9 -> 10)",4.74 deg,4.74,PASS
+S2,Garden extent in the garden frame,95.0 x 43.1 m,95.0 x 43.1 m,PASS
+S3,"Garden frame round trip (HK1980 -> u,v -> HK1980)",< 0.001 m,0.0e+00,PASS
+S4,Windows found,6 of 6 (A-F),6,PASS
+S5,Every window side >= seat length 2.0 m,True,True,PASS
+S6,Independent check: every window inside the garden boundary,True for all six,True,PASS
+S7,"Independent check: nearest mapped line to any window (segment distance, no raster)",>= 0.23 m (0.30 m clearance minus half a cell diagonal),0.236,PASS
+S8,Offset range in a 6.0 m deep window equals the A3 sweep,2.00-2.15 m,2.00-2.15,PASS
+S9,Offset range at s = 70 % (hand: centre 2.05 m -> 70 / 95 / 75 %; 2.10 m -> 65 % at w = 0.75),2.00-2.05 m,2.00-2.05,PASS
+S10,Minimum depth for the full range (seat back at 2.15 + 0.5 m),2.65 m deep -> 2.00-2.15 m,2.00-2.15,PASS
+S11,Shallowest window that passes,2.50 m passes (centre 2.00 m only); 2.45 m fails,2.50 -> [2.0]; 2.45 -> none,PASS
+S12,Site scenarios,6 windows x 4 walking edges = 24 rows,24,PASS

@@ -1,4 +1,4 @@
-"""Window C seat placement: run the whole workflow (A3 baseline + A4 window-size test).
+"""Window C seat placement: run the whole workflow (A3 baseline + A4 window-size test + A4 site windows A-F).
 
 Usage:  python run_all.py
 Writes outputs/ (CSV tables, figures, check log, run record) and compares the run with reference/.
@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from a3src import a3_workflow as wf  # noqa: E402
 from a3src import a4_window_size as ws  # noqa: E402
+from a3src import a4_site_windows as sw  # noqa: E402
 from a3src import figures  # noqa: E402
 import check_reproduction  # noqa: E402
 
@@ -40,20 +41,38 @@ wf.write_csv(OUT / "a4_window_size_summary.csv", wsum)
 offs = ws.offset_rule(cfg)
 wf.write_csv(OUT / "a4_offset_rule.csv", offs)
 
+# 2b. A4 site step: windows A-F drawn from the iB1000 extract by one rule; seat tested with each side as walking edge
+ext = sw.load_extract(ROOT / cfg["site_extract"])
+F = sw.frame(ext["garden_boundary"])
+grid, B, _ = sw.clear_grid(ext, F, cfg)
+wins = sw.suggest_edges(sw.draw_windows(ext, F, grid, cfg), B)
+site_rows = sw.window_results(wins, cfg)
+wf.write_csv(OUT / "a4_site_results.csv", site_rows)
+wf.write_csv(OUT / "a4_site_windows.csv", [
+    {"window": w["window"], "size_u_m": w["size_u_m"], "size_v_m": w["size_v_m"], "u0": w["u0"], "u1": w["u1"], "v0": w["v0"], "v1": w["v1"],
+     "suggested_edge": w["suggested_edge"], "side_to_boundary_m": w["side_to_boundary_m"],
+     "corners_hk1980": w["corners_hk1980"]} for w in wins if w["found"]])
+setout = (cfg["offset_rule_centres_m"][1] + cfg["offset_rule_centres_m"][2]) / 2       # 2.075 m, middle of 2.05-2.10
+seats = {w["window"]: sw.seat_in_window(w, w["suggested_edge"], setout, cfg) for w in wins if w["found"]}
+sw.write_geojson(OUT / "a4_windows_AF.geojson", F, wins, seats)
+sw.write_dxf(OUT / "a4_windows_AF.dxf", F, wins, seats)
+
 # 3. checks: 25 A3 hand-calculated checks, grid cross-check of all 36 scenarios, A4 window checks
 checks = wf.internal_checks(cfg, variants, rows)
-grid = wf.grid_cross_check(cfg, variants, rows)
+gridc = wf.grid_cross_check(cfg, variants, rows)
 wchecks = ws.window_checks(cfg, variants, rows, wrows, offs)
+schecks = sw.site_checks(ext, F, wins, site_rows, cfg)
 log = checks + [{"n": "G", "check": "Grid cross-check (1 cm cells, numpy) of all 36 scenarios",
                  "expected": "same overlap and share as the core; S2 / east / w=1.50 m = 0.30 m2",
-                 "observed": grid["detail"], "status": grid["status"]}] + wchecks
+                 "observed": gridc["detail"], "status": gridc["status"]}] + wchecks + schecks
 wf.write_csv(OUT / "a3_checks.csv", log)
 n_pass = sum(c["status"] == "PASS" for c in log)
 
 # 4. figures
 figures.draw_all(OUT, cfg, variants, rows, curves, wsum, offs)
+figures.site_figure(OUT, ext, F, wins, site_rows, cfg, sw)
 
-# 5. reproduction against reference/ (A3 36 scenarios + A4 504 scenarios)
+# 5. reproduction against reference/ (A3 36 scenarios + A4 504 scenarios + A4 24 site rows)
 repro_ok, repro_msgs = check_reproduction.compare(ROOT)
 
 # 6. run record (versions + results)
@@ -71,8 +90,8 @@ lines = [
     "Environment: " + " | ".join(vers),
     f"A3 scenarios: {len(rows)} rows -> outputs/a3_scenarios.csv",
     f"A4 window-size scenarios: {len(wrows)} rows -> outputs/a4_window_size.csv",
-    f"Checks: {n_pass} of {len(log)} PASS (25 A3 hand-calculated + 1 grid cross-check + {len(wchecks)} A4 window-size)",
-    f"Grid cross-check: {grid['status']} - {grid['detail']}",
+    f"Checks: {n_pass} of {len(log)} PASS (25 A3 hand-calculated + 1 grid cross-check + {len(wchecks)} A4 window-size + {len(schecks)} A4 site)",
+    f"Grid cross-check: {gridc['status']} - {gridc['detail']}",
     "Variants passing all 36 A3 conditions: " + (", ".join(s["variant"] for s in summary if s["passes_all_36_conditions"]) or "none"),
     "A3 sweep (parallel seat, east proxy) passes all three widths at centres: "
     + (f"{min(passing):.2f}-{max(passing):.2f} m" if passing else "none"),
@@ -81,8 +100,11 @@ lines = [
     "Offset rule (parallel to east edge, centre 2.00-2.15 m): passes 3 of 3 widths at window sizes "
     + ", ".join(f"{W:g}" for W in cfg["window_sizes_m"]
                 if all(o["widths_passed_of_3"] == 3 for o in offs if o["case"] == "east" and o["window_m"] == W)) + " m",
+    "Site windows (iB1000 T11-SW-10C): " + ", ".join(f"{w['window']} {w['size_u_m']:.1f} x {w['size_v_m']:.1f} m ({w['suggested_edge']})" for w in wins if w["found"]),
+    "Site: windows x walking edges that pass: " + f"{sum(r['passes_s60'] for r in site_rows)} of {len(site_rows)} at s = {cfg['s_pct']:.0f} %; "
+    + f"{sum(r['passes_s70'] for r in site_rows)} of {len(site_rows)} at s = {cfg['s_test_pct']:.0f} % (range 2.00-2.05 m)",
     "Reproduction: " + ("REPRODUCED - " if repro_ok else "NOT REPRODUCED - ") + "; ".join(repro_msgs[:6]),
-    "Key figure: outputs/fig_window_size.png (Object Card).",
+    "Key figure: outputs/fig_site_windows.png (Object Card). Window outlines: outputs/a4_windows_AF.dxf / .geojson (EPSG:2326).",
     "These are geometric screening results under assumed inputs, not evidence of pedestrian flow or comfort.",
 ]
 for c in log:

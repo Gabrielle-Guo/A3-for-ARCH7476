@@ -188,3 +188,91 @@ def draw_all(out, cfg, variants, rows, curves, wsum, offs):
     a3_figures(out, cfg, variants, rows, curves)
     window_size_figure(out, cfg, variants, wsum, offs)
     window_plans_figure(out, cfg, variants)
+
+
+def site_figure(out, ext, F, wins, rows, cfg, sw):
+    """KEY FIGURE (A4 Object Card): six windows drawn from iB1000, seat set out in each, Window C enlarged."""
+    import numpy as np
+    from matplotlib.patches import Polygon as MPoly
+    setout = 2.075
+    W1 = cfg["base_width_m"]; C1, C2 = cfg["c1_m"], cfg["c2_m"]
+    fig = plt.figure(figsize=(12.4, 8.0))
+    ax = fig.add_axes((0.02, 0.36, 0.96, 0.50))
+    B = sw.to_uv(F, ext["garden_boundary"])
+    for f in ext["features"]:
+        if f["layer"] == "Site_E":
+            continue
+        P = sw.to_uv(F, f["pts"])
+        closed = len(P) > 3 and np.allclose(P[0], P[-1])
+        if closed and f["layer"] in ("CartoPedLine",) and P[:, 0].min() > -1 and P[:, 0].max() < 96 and P[:, 1].min() > -1 and P[:, 1].max() < 44:
+            ax.add_patch(MPoly(P, closed=True, fc="#e4e1d8", ec="#b9b3a6", lw=0.6))
+        elif closed and f["layer"].startswith(("Building", "CartoBuilding")):
+            ax.add_patch(MPoly(P, closed=True, fc="#ebe7df", ec="#8a8478", lw=0.7, hatch="///"))
+        else:
+            ax.plot(P[:, 0], P[:, 1], color="#b9b3a6", lw=0.6)
+    ax.add_patch(MPoly(B, closed=True, fc="none", ec="#3f7a52", lw=1.8))
+    edge_line = {"north": lambda w: ([w["u0"], w["u1"]], [w["v0"]] * 2), "south": lambda w: ([w["u0"], w["u1"]], [w["v1"]] * 2),
+                 "west": lambda w: ([w["u0"]] * 2, [w["v0"], w["v1"]]), "east": lambda w: ([w["u1"]] * 2, [w["v0"], w["v1"]])}
+    for w in wins:
+        if not w["found"]:
+            continue
+        ax.add_patch(Rectangle((w["u0"], w["v0"]), w["size_u_m"], w["size_v_m"], fc="#fff7f0", ec="#e0602e", lw=1.6, ls="--"))
+        side = w["suggested_edge"]
+        xs, ys = edge_line[side](w); ax.plot(xs, ys, color="#1d5a8a", lw=3.2, solid_capstyle="butt")
+        s = sw.seat_in_window(w, side, setout, cfg)
+        ax.add_patch(Rectangle((s[0], s[2]), s[1] - s[0], s[3] - s[2], fc=ORANGE, ec="#8f1d1d", lw=0.9))
+        lx, ly = (w["u0"], w["v1"] + 2.0) if side != "south" else (w["u0"], w["v0"] - 0.8)
+        if w["u0"] > 85:
+            lx = w["u1"] - 0.2
+        ax.text(lx, ly, f'{w["window"]}  {w["size_u_m"]:.1f} × {w["size_v_m"]:.1f} m', fontsize=9.5, fontweight="bold", color="#b4471f",
+                ha="right" if w["u0"] > 85 else "left", bbox=dict(fc="white", ec="none", alpha=0.9, pad=1.2))
+    ax.annotate("", xy=(99 + 3.5 * F["eu"][1], 6 - 3.5 * (-F["ev"][1])), xytext=(99, 6), arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.4))
+    ax.text(99 + 3.9 * F["eu"][1], 6 - 4.6 * (-F["ev"][1]), "N", ha="center", fontsize=10, fontweight="bold", color=INK)
+    for k in range(3):
+        ax.add_patch(Rectangle((55 + 5 * k, -4.6), 5, 0.9, fc=INK if k % 2 == 0 else "white", ec=INK, lw=0.8))
+    for k, t in enumerate(("0", "5", "10", "15 m")):
+        ax.text(55 + 5 * k, -1.9, t, ha="center", fontsize=8.5, color=INK)
+    ax.text(95.3, -2.0, "Lift", fontsize=8, color=MUTED)
+    ax.text(96.0, 19.5, "EW", fontsize=8, color=MUTED)
+    ax.text(30, -3.2, "Harbour Road", fontsize=9, color=MUTED)
+    ax.set_xlim(-3, 103); ax.set_ylim(51, -6); ax.set_aspect("equal"); ax.axis("off")
+
+    # Window C enlarged, both edge options
+    C = next(w for w in wins if w["window"] == "C")
+    axc = fig.add_axes((0.03, 0.04, 0.30, 0.29))
+    for side, ls, alpha in (("north", "-", 1.0), ("east", "--", 0.55)):
+        s = sw.seat_in_window(C, side, setout, cfg)
+        if side == "north":
+            axc.add_patch(Rectangle((C["u0"], C["v0"]), C["size_u_m"], W1, fc=TAN, alpha=0.7, ec="none"))
+            axc.add_patch(Rectangle((C["u0"], C["v0"] + W1 + C1), C["size_u_m"], C2 - C1, fc=TEAL, alpha=0.55, ec="none"))
+        axc.add_patch(Rectangle((s[0], s[2]), s[1] - s[0], s[3] - s[2], fc=ORANGE if side == "north" else "none",
+                                ec="#8f1d1d", lw=1.2, ls=ls, alpha=alpha))
+    axc.add_patch(Rectangle((C["u0"], C["v0"]), C["size_u_m"], C["size_v_m"], fill=False, ec="#e0602e", lw=1.6, ls="--"))
+    axc.plot([C["u0"], C["u1"]], [C["v0"]] * 2, color="#1d5a8a", lw=3)
+    axc.plot([C["u1"]] * 2, [C["v0"], C["v1"]], color="#1d5a8a", lw=2, ls=":")
+    axc.text(C["u0"] + 0.1, C["v0"] - 0.35, "north side: faces the mapped lift access (suggested)", fontsize=7.8, color="#1d5a8a")
+    axc.text(C["u1"] + 0.15, C["v0"] + 2.7, "east side\n(A3 base case)", fontsize=7.8, color="#1d5a8a")
+    axc.text(C["u0"] + 0.1, C["v1"] + 0.55, f'Window C {C["size_u_m"]:.1f} × {C["size_v_m"]:.1f} m (A3 assumed 6.0 × 6.0 m)', fontsize=8.3, color=INK, fontweight="bold")
+    axc.set_xlim(C["u0"] - 0.4, C["u1"] + 2.4); axc.set_ylim(C["v1"] + 0.9, C["v0"] - 0.8); axc.set_aspect("equal"); axc.axis("off")
+
+    # summary table
+    axt = fig.add_axes((0.40, 0.04, 0.58, 0.29)); axt.axis("off")
+    head = ["Window", "Size (m)", "Walking edge\n(suggested)", "Sides that pass\n(of 4)", "Seat centre from edge\ns = 60 % / s = 70 %"]
+    xs = [0.0, 0.13, 0.31, 0.53, 0.74]
+    for x, h in zip(xs, head):
+        axt.text(x, 0.97, h, fontsize=9, fontweight="bold", color=GREEN, va="top", transform=axt.transAxes)
+    for i, w in enumerate([w for w in wins if w["found"]]):
+        rr = [r for r in rows if r["window"] == w["window"]]
+        sug = next(r for r in rr if r["suggested_edge"])
+        y = 0.76 - i * 0.125
+        vals = [w["window"], f'{w["size_u_m"]:.1f} × {w["size_v_m"]:.1f}', w["suggested_edge"],
+                f'{sum(r["passes_s60"] for r in rr)}', f'{sug["pass_centres_s60"]} / {sug["pass_centres_s70"]} m']
+        for x, v in zip(xs, vals):
+            axt.text(x, y, v, fontsize=9.5, color=INK, va="top", transform=axt.transAxes, fontweight="bold" if x == 0 else "normal")
+    fig.text(0.02, 0.955, "All six mapped windows can host the seat; set it 2.05–2.10 m from the walking edge",
+             fontsize=15.5, fontweight="bold", color=GREEN)
+    fig.text(0.02, 0.915, "Windows A–F drawn from LandsD iB1000 sheet T11-SW-10C by one stated rule. Orange = 2.0 × 1.0 m seat; blue = suggested walking edge "
+             "(window side nearest the garden boundary).", fontsize=9.3, color=MUTED)
+    fig.text(0.02, 0.885, f"Pass = 0 m² in the corridor AND ≥ {cfg['s_pct']:.0f} % of the seat in the band w + {C1:.2f} to w + {C2:.2f} m, for w = 0.75 / 1.00 / 1.50 m. "
+             "Limit: the walking edge is suggested from the map, not observed.", fontsize=9.3, color=INK)
+    fig.savefig(out / "fig_site_windows.png", dpi=200); plt.close(fig)

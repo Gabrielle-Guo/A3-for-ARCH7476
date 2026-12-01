@@ -1,14 +1,16 @@
-Run: 2026-11-26 10:02 UTC
+Run: 2026-12-01 04:53 UTC
 Environment: python 3.13.18 | numpy 2.5.3 | matplotlib 3.11.2 | platform Linux x86_64
 A3 scenarios: 36 rows -> outputs/a3_scenarios.csv
 A4 window-size scenarios: 504 rows -> outputs/a4_window_size.csv
-Checks: 39 of 39 PASS (25 A3 hand-calculated + 1 grid cross-check + 13 A4 window-size)
+Checks: 51 of 51 PASS (25 A3 hand-calculated + 1 grid cross-check + 13 A4 window-size + 12 A4 site)
 Grid cross-check: PASS - all 36 scenarios re-measured on a 1 cm grid; S2 / east / w=1.50 m overlap = 0.30 m2; max difference: overlap 0.0e+00 m2, share 0.0e+00 %
 Variants passing all 36 A3 conditions: none
 A3 sweep (parallel seat, east proxy) passes all three widths at centres: 2.00-2.15 m
 5 x 5 m window, proportional geometry, east widths passed of 3: S1 2, S2 1, S3 1, S4 1, S5 0, S6 0
 Offset rule (parallel to east edge, centre 2.00-2.15 m): passes 3 of 3 widths at window sizes 4, 4.5, 5, 5.5, 6, 6.5, 7 m
-Reproduction: REPRODUCED - a3_scenarios.csv: all 36 rows match within 0.01; a4_window_size.csv: all 504 rows match within 0.01
-Key figure: outputs/fig_window_size.png (Object Card).
+Site windows (iB1000 T11-SW-10C): A 6.8 x 14.0 m (north), B 11.6 x 6.5 m (north), C 6.2 x 5.4 m (north), D 12.0 x 6.4 m (south), E 7.6 x 10.1 m (south), F 6.9 x 9.4 m (south)
+Site: windows x walking edges that pass: 24 of 24 at s = 60 %; 24 of 24 at s = 70 % (range 2.00-2.05 m)
+Reproduction: REPRODUCED - a3_scenarios.csv: all 36 rows match within 0.01; a4_window_size.csv: all 504 rows match within 0.01; a4_site_results.csv: all 24 rows match within 0.01
+Key figure: outputs/fig_site_windows.png (Object Card). Window outlines: outputs/a4_windows_AF.dxf / .geojson (EPSG:2326).
 These are geometric screening results under assumed inputs, not evidence of pedestrian flow or comfort.
 RESULT: ALL CHECKS PASS · REPRODUCED

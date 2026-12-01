@@ -38,5 +38,37 @@
     2.05,
     2.1,
     2.15
-  ]
+  ],
+  "site_extract": "inputs/ib1000_garden_extract.json",
+  "cell_m": 0.1,
+  "clearance_m": 0.3,
+  "zone_m": 14.0,
+  "window_anchors_uv_m": {
+    "A": [
+      8.1,
+      9.5
+    ],
+    "B": [
+      40.9,
+      4.3
+    ],
+    "C": [
+      87.4,
+      11.2
+    ],
+    "D": [
+      89.3,
+      35.8
+    ],
+    "E": [
+      50.4,
+      39.7
+    ],
+    "F": [
+      7.0,
+      40.1
+    ]
+  },
+  "window_anchor_note": "Centres of the six A2 candidate circles (A2 Part 1 map), read as fractions of the garden extent and scaled to the iB1000 garden (95.0 x 43.1 m). Zone 14 m = the A2 circle diameter.",
+  "s_test_pct": 70
 }

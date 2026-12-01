@@ -8,9 +8,11 @@ import sys
 from pathlib import Path
 
 TOL = 0.01
+NUM = ("corridor_overlap_m2", "band_share_pct")
 TABLES = [
-    ("a3_scenarios.csv", ("variant", "edge_proxy", "w_m")),
-    ("a4_window_size.csv", ("rule", "window_m", "variant", "edge_proxy", "w_m")),
+    ("a3_scenarios.csv", ("variant", "edge_proxy", "w_m"), NUM, ("passes_rule",)),
+    ("a4_window_size.csv", ("rule", "window_m", "variant", "edge_proxy", "w_m"), NUM, ("passes_rule",)),
+    ("a4_site_results.csv", ("window", "walking_edge"), ("depth_m", "length_m"), ("pass_centres_s60", "pass_centres_s70", "suggested_edge")),
 ]
 
 
@@ -30,17 +32,18 @@ def _num(x):
 def compare(root):
     root = Path(root)
     msgs, ok = [], True
-    for name, cols in TABLES:
+    for name, cols, num_cols, exact_cols in TABLES:
         new = _load(root / "outputs" / name, cols)
         ref = _load(root / "reference" / name.replace(".csv", "_reference.csv"), cols)
         problems = [] if set(new) == set(ref) else [f"{name}: scenario keys differ ({len(new)} new vs {len(ref)} reference)"]
         for key in sorted(set(new) & set(ref)):
-            for col in ("corridor_overlap_m2", "band_share_pct"):
+            for col in num_cols:
                 a, b = _num(new[key][col]), _num(ref[key][col])
                 if (a is None) != (b is None) or (a is not None and abs(a - b) > TOL):
                     problems.append(f"{name} {key} {col}: got {new[key][col]}, reference {ref[key][col]}")
-            if new[key]["passes_rule"].strip().lower() != ref[key]["passes_rule"].strip().lower():
-                problems.append(f"{name} {key} passes_rule differs")
+            for col in exact_cols:
+                if new[key][col].strip().lower() != ref[key][col].strip().lower():
+                    problems.append(f"{name} {key} {col} differs")
         if problems:
             ok = False
             msgs += problems

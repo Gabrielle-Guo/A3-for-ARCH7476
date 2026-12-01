@@ -4,9 +4,9 @@
 
 ARCH7476 Evidence-Based Generative Design · Guo Xinghe · Route B (live studio application).
 
-**Decision:** where to place one 2.0 × 1.0 m seat in Window C of Harbour Road Garden (Wan Chai) so that it supports short stays (people sitting or standing in one place, see `SOURCES.md`) while keeping the assumed walking corridor clear.
+**Decision:** where to place one 2.0 × 1.0 m pavilion seat in Harbour Road Garden (Wan Chai), starting with Window C, so that the walking corridor stays clear (the constraint this workflow proves) and the seat sits near the movement edge (a short-stay hypothesis, see `SOURCES.md`).
 
-**Key figure:** `outputs/fig_window_size.png`. Re-running the workflow redraws it from `outputs/a4_window_size_summary.csv` and `outputs/a4_offset_rule.csv`; a correct re-run ends with `RESULT: ALL CHECKS PASS · REPRODUCED`.
+**Key figure:** `outputs/fig_site_windows.png`. Re-running the workflow redraws the six windows from the iB1000 extract and the figure from `outputs/a4_site_results.csv`; a correct re-run ends with `RESULT: ALL CHECKS PASS · REPRODUCED`.
 
 ## Run it (about one minute)
 
@@ -18,6 +18,8 @@ ARCH7476 Evidence-Based Generative Design · Guo Xinghe · Route B (live studio 
 4. Section 3 prints the run record. The last line must read `RESULT: ALL CHECKS PASS · REPRODUCED`.
 5. Section 4 shows the key figure.
 
+The notebook needs nothing uploaded: it carries the code, the inputs and the small iB1000 extract.
+
 **Option B: your own computer (Python 3.10 or newer)**
 
 ```bash
@@ -27,20 +29,21 @@ pip install -r requirements.txt
 python run_all.py
 ```
 
-The last line printed must read `RESULT: ALL CHECKS PASS · REPRODUCED`; the key figure is written to `outputs/fig_window_size.png`. Exit code 0 means every check passed.
+The last line printed must read `RESULT: ALL CHECKS PASS · REPRODUCED`; the key figure is written to `outputs/fig_site_windows.png`. Exit code 0 means every check passed.
 
-Both options run the same file (`run_all.py`) and the same 39 checks. No step is optional or skipped, and no GIS library is needed.
+Both options run the same file (`run_all.py`) and the same 51 checks. No step is optional or skipped, and no GIS library is needed.
 
 ## What the workflow does
 
 | Step | Detail |
 |---|---|
-| Input | `inputs/config.json` (window, seat, w, c₁, c₂, s, window sizes) and `inputs/variants.csv` (S1–S6). All are assumptions; see `SOURCES.md` |
+| Input | `inputs/config.json` (seat, w, c₁, c₂, s, window rule) and `inputs/variants.csv` (S1–S6), which are assumptions; `inputs/ib1000_garden_extract.json`, the garden area of LandsD iB1000 sheet T11-SW-10C (site data). See `SOURCES.md` |
 | A3 baseline | Six alternative placements of one seat × three corridor half-widths × two edge proxies = 36 scenarios; position sweep; width sensitivity |
 | A4 window-size test | The 36 scenarios repeated for square windows of 4.0–7.0 m, with the six placements either scaled with the window (proportional) or kept at their distances in metres (fixed offset) = 504 scenarios; plus the offset rule (parallel seat, centre 2.00–2.15 m from the movement edge) at every size |
+| A4 site windows | Windows A–F drawn from the iB1000 extract by one rule: the largest clear rectangle (≥ 0.30 m from every mapped line, inside the garden) within 14 m of each A2 candidate point. The seat is then tested in each window with each of its four sides as the walking edge (24 cases), at s = 60 % and s = 70 % |
 | Rule (set in A3, before running) | Pass if the seat has 0 m² inside the corridor (0 to w from the edge) **and** at least s = 60 % of its area inside the band (w + c₁ to w + c₂) |
-| Checks | 25 hand-calculated A3 checks; a grid cross-check that re-measures all 36 scenarios on a 1 cm grid; 13 hand-calculated A4 checks; comparison of both scenario tables with `reference/` (tolerance 0.01) |
-| Output | CSV tables, six figures, `outputs/a3_checks.csv`, `outputs/run_record.txt`, `outputs/versions.txt` |
+| Checks | 25 hand-calculated A3 checks; a grid cross-check that re-measures all 36 scenarios on a 1 cm grid; 13 A4 window-size checks; 12 A4 site checks (incl. a raster-free clearance check of every window); comparison of three result tables with `reference/` (tolerance 0.01) |
+| Output | CSV tables, seven figures, window outlines as `outputs/a4_windows_AF.dxf` and `.geojson` (EPSG:2326), `outputs/a3_checks.csv`, `outputs/run_record.txt`, `outputs/versions.txt` |
 
 ## Files
 
@@ -49,6 +52,8 @@ Both options run the same file (`run_all.py`) and the same 39 checks. No step is
 | `run_all.py` | Runs everything and prints the run record |
 | `a3src/a3_workflow.py` | Geometry, rule, A3 scenarios, sweep, 25 checks, grid cross-check |
 | `a3src/a4_window_size.py` | A4 window-size test, offset rule, 13 checks |
+| `a3src/a4_site_windows.py` | A4 site step: garden frame, clear area, windows A–F, seat test per side, 12 checks, DXF/GeoJSON export |
+| `tools/extract_ib1000.py`, `tools/dxfread.py` | Made `inputs/ib1000_garden_extract.json` from the iB1000 DXF tile (run once; the tile itself is not in the repository) |
 | `a3src/figures.py` | All figures, drawn from the computed tables |
 | `check_reproduction.py`, `reference/` | Compares a fresh run with the reference tables |
 | `a3_seat_C.ipynb` | Colab notebook; carries its own copy of the files above |
@@ -64,7 +69,7 @@ The GitHub repository also holds `Window_C_Peer_Run.ipynb` and `Window_C_Peer_Ru
 
 ## Environment of the recorded run
 
-Python 3.13.18 · numpy 2.5.3 · matplotlib 3.11.2 · Linux x86_64, 26 Nov 2026 (`outputs/versions.txt`). Colab prints its own versions in section 1. Results are compared with a tolerance of 0.01, so other recent versions reproduce the same tables.
+Python 3.13.18 · numpy 2.5.3 · matplotlib 3.11.2 · Linux x86_64, 1 Dec 2026 (`outputs/versions.txt`). Colab prints its own versions in section 1. Results are compared with a tolerance of 0.01, so other recent versions reproduce the same tables.
 
 ## Results under the default assumptions
 
@@ -73,6 +78,8 @@ Python 3.13.18 · numpy 2.5.3 · matplotlib 3.11.2 · Linux x86_64, 26 Nov 2026 
 - A4, 5 × 5 m with the geometry kept (proportional): S1 moves to 1.83 m from the edge and overlaps the w = 1.50 m corridor by 0.33 m², so it passes 2 of 3 widths. Across 4.0–7.0 m the label that passes changes (S3 at 4.0 m, S1 at 5.5 m, none at 4.5, 5.0, 6.0, 6.5 or 7.0 m).
 - A4, fixed offsets: results are those of A3 wherever the seat fits; S4–S6 do not fit the smaller windows.
 - A4, offset rule: a parallel seat with its centre 2.00–2.15 m from the movement edge passes all three widths at every window size from 4.0 to 7.0 m. If movement runs along the north edge, the same seat (not turned) passes 0–2 of 3.
+- A4, size limits: the workflow needs a window at least 2.65 m deep from the walking edge (2.50 m passes only at 2.00 m, with no margin) and 2.0 m long along it. It sets no maximum: the band ends 3.0 m from the edge, so the maximum is the site's.
+- A4, site windows from iB1000: A 6.8 × 14.0 m, B 11.6 × 6.5 m, C 6.2 × 5.4 m (A3 assumed 6.0 × 6.0 m), D 12.0 × 6.4 m, E 7.6 × 10.1 m, F 6.9 × 9.4 m. All 24 window × walking-edge cases pass: 2.00–2.15 m at s = 60 %, 2.00–2.05 m at s = 70 %. Suggested walking edge (window side nearest the garden boundary): north for A, B, C; south for D, E, F.
 
 ## Change an assumption
 
@@ -80,10 +87,10 @@ Edit `inputs/config.json` or `inputs/variants.csv` and run again. The hand-calcu
 
 ## Limits
 
-Schematic geometry in local metres; no map coordinates are loaded (OpenStreetMap way 27059126 is cited for location only). The movement edge, w, c₁, c₂, s and the window size are assumptions. The sources in `SOURCES.md` support placing a seat at the edge and in view of movement; they do not give these distances. Nothing here measures pedestrian flow, short stays or comfort.
+The A3 and window-size tests use schematic geometry in local metres. The site step uses LandsD iB1000 map lines; it cannot tell planting from paving, so every closed mapped shape is treated as not clear, and the window outlines should be checked on site. The walking edge (suggested from the map, not observed), w, c₁, c₂ and s are assumptions. The sources in `SOURCES.md` support placing a seat at the edge and in view of movement; they do not give these distances. Nothing here measures pedestrian flow, short stays or comfort.
 
 ## AI-assisted disclosure
 
-AI assisted with the tooling: workflow code, the notebook, checks, figures and these documents (ChatGPT, 13 Nov 2026; Claude, 15–17 and 26 Nov 2026). The design assumptions, thresholds and placement judgment are the author's. See `AI_PROMPT_LOG.md`.
+AI assisted with the tooling: workflow code, the notebook, checks, figures, the window-drawing rule's code and these documents (ChatGPT, 13 Nov 2026; Claude, 15–17 and 26 Nov, 1 Dec 2026). The design assumptions, thresholds and placement judgment are the author's. See `AI_PROMPT_LOG.md`.
 
-Location reference © OpenStreetMap contributors (ODbL).
+Base map: Lands Department, HKSAR, iB1000 (open data via DATA.GOV.HK). Location reference © OpenStreetMap contributors (ODbL).
