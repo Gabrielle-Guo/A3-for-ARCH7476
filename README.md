@@ -64,6 +64,7 @@ Both options run the same file (`run_all.py`) and the same 51 checks, and write 
 | `VERIFICATION.md` | Checks, reruns and failure log |
 | `AI_PROMPT_LOG.md` | What AI was asked to do and how each output was checked |
 | `REVIEW_RULINGS.md` | Week 12 AI-check critique: label and ruling for each point |
+| `runs/colab_run_2026-12-01_author.ipynb` | The author's Colab run, saved with its outputs (51 of 51 PASS) |
 | `requirements.txt` | numpy, matplotlib |
 
 The GitHub repository also holds `Window_C_Peer_Run.ipynb` and `Window_C_Peer_Run (1).ipynb`, the author's separate peer-review notebooks. They are not part of this capsule's run or checks and are left out of the ZIP.

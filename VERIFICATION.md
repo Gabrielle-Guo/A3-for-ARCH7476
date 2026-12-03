@@ -16,7 +16,7 @@ What the counts mean: the 36 and 504 rows are single evaluations (one placement,
 
 ## Recorded runs
 
-Three kinds of run are kept apart. Only the third is independent.
+Three kinds of run are kept apart. Only the third is independent of Claude's environment; the course's "someone else has rerun" still needs the peer row.
 
 | Kind | Date | Where | Version | Result |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ Three kinds of run are kept apart. Only the third is independent.
 | 1. Development folder (Claude) | 1 Dec 2026 | Notebook cells in an empty folder (embedded files, as in Colab without the repository) | working copy | 51 of 51 PASS · REPRODUCED; key figure byte-identical |
 | 2. Clean copy of the **public** version (Claude) | 1 Dec 2026 | Fresh clone of github.com/Gabrielle-Guo/A3-for-ARCH7476 into an empty folder, `outputs/` deleted, README Option B only | commit c60aca0 | 51 of 51 PASS; 36 / 504 scenarios, 24 site combinations; REPRODUCED; wrote fig_site_windows.png, a4_windows_AF.dxf, a4_windows_AF.geojson, a4_site_results.csv |
 | 2. Clean copy of the **public** version (Claude) | after the final push | same procedure | final commit | recorded in the package's Capsule page |
-| 3. Independent | To do | Google Colab, author's account, README Option A | public | Paste the RESULT line and the section 1 versions here |
+| 3. Independent environment (author) | 1 Dec 2026, 08:43 UTC | Google Colab, author's account, README Option A; Python 3.13.18, numpy 2.4.6, matplotlib 3.10.0 | public, commit bdf379d (code embedded in the notebook) | 51 of 51 PASS · REPRODUCED. Notebook saved with outputs: `runs/colab_run_2026-12-01_author.ipynb` |
 | 3. Independent | To do | Week 11 capsule swap: peer's own machine, README only | public | Peer name, date, RESULT line, or the exact step that failed |
 
 Earlier runs (26 Nov 2026, before the site step) gave 39 of 39 PASS in the same three settings of kind 1 and 2.
@@ -38,6 +38,7 @@ Earlier runs (26 Nov 2026, before the site step) gave 39 of 39 PASS in the same 
 | F3 | First A4 run: check "offset rule not turned, north proxy: 0 of 3 at every window size" FAILED (observed 2 of 3 at 4.0 m, 1 of 3 at 4.5–5.5 m) | `a3src/a4_window_size.py` | The expectation was reasoned from the 6 m window only. In smaller windows the seat sits nearer the north edge and partly enters the north band. Recalculated two cases by hand (W = 6.0 m: 0 of 3; W = 5.0 m: 1 of 3) and replaced the check; the code was not changed | Closed; the Object Card limit row shows 0–2 of 3 |
 | F4 | Key-figure title ran off the page | `a3src/figures.py` | Shortened | Closed |
 | F6 | First attempt to draw the windows marked the whole garden as blocked (clear area 0 %) | `a3src/a4_site_windows.py` | The garden's own site boundary was being filled as a closed obstacle. Site boundaries excluded from obstacles; closed shapes larger than half the garden ignored | Closed |
+| F8 | Merging the author's Colab-saved notebook into the updated notebook produced invalid JSON (commit dce760f, 3 Dec 2026) | `a3_seat_C.ipynb` | Notebook regenerated from the current code; the author's run kept separately in `runs/` | Closed |
 | F7 | iB1000 arcs (polyline bulges) were first read as straight chords | `tools/extract_ib1000.py` | Bulges now read per vertex and sampled as arcs | Closed |
 | F5 | The A3 report said S1 fails "if c₂ ≤ 1.30 m or c₁ ≥ 0.90 m" (w = 1.00 m). Rechecked: at exactly c₂ = 1.30 m or c₁ = 0.90 m, S1 scores 60 % and passes | A3 report, slide 6 | Corrected to "c₂ < 1.30 m or c₁ > 0.90 m" in the A4 Research Brief | Closed |
 
