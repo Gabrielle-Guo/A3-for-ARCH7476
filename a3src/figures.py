@@ -197,7 +197,7 @@ def site_figure(out, ext, F, wins, rows, cfg, sw):
     setout = cfg["setout_centre_m"]
     W1 = cfg["base_width_m"]; C1, C2 = cfg["c1_m"], cfg["c2_m"]
     fig = plt.figure(figsize=(12.4, 8.0))
-    ax = fig.add_axes((0.02, 0.36, 0.96, 0.50))
+    ax = fig.add_axes((0.02, 0.35, 0.96, 0.49))
     B = sw.to_uv(F, ext["garden_boundary"])
     for f in ext["features"]:
         if f["layer"] == "Site_E":
@@ -234,6 +234,7 @@ def site_figure(out, ext, F, wins, rows, cfg, sw):
         ax.text(55 + 5 * k, -1.9, t, ha="center", fontsize=8.5, color=INK)
     ax.text(95.3, -2.0, "Lift", fontsize=8, color=MUTED)
     ax.text(96.0, 19.5, "EW", fontsize=8, color=MUTED)
+    ax.text(81.0, 7.0, "mapped\nstructure", fontsize=7.5, color=MUTED, ha="center", va="center", bbox=dict(fc="white", ec="none", alpha=0.85, pad=1))
     ax.text(30, -3.2, "Harbour Road", fontsize=9, color=MUTED)
     ax.set_xlim(-3, 103); ax.set_ylim(51, -6); ax.set_aspect("equal"); ax.axis("off")
 
@@ -252,8 +253,14 @@ def site_figure(out, ext, F, wins, rows, cfg, sw):
     axc.plot([C["u1"]] * 2, [C["v0"], C["v1"]], color="#1d5a8a", lw=2, ls=":")
     axc.text(C["u0"] + 0.1, C["v0"] - 0.35, "north side: faces the mapped lift access (suggested)", fontsize=7.8, color="#1d5a8a")
     axc.text(C["u1"] + 0.15, C["v0"] + 2.7, "east side\n(A3 base case)", fontsize=7.8, color="#1d5a8a")
+    sn = sw.seat_in_window(C, "north", setout, cfg)
+    xd = sn[1] + 0.35
+    axc.annotate("", xy=(xd, C["v0"]), xytext=(xd, C["v0"] + setout), arrowprops=dict(arrowstyle="<->", color=INK, lw=1))
+    axc.text(xd + 0.12, C["v0"] + setout / 2, f"{setout:.2f} m\nto seat\ncentre", fontsize=7.6, color=INK, va="center")
     axc.text(C["u0"] + 0.1, C["v1"] + 0.55, f'Window C {C["size_u_m"]:.1f} × {C["size_v_m"]:.1f} m (A3 assumed 6.0 × 6.0 m)', fontsize=8.3, color=INK, fontweight="bold")
-    axc.set_xlim(C["u0"] - 0.4, C["u1"] + 2.4); axc.set_ylim(C["v1"] + 0.9, C["v0"] - 0.8); axc.set_aspect("equal"); axc.axis("off")
+    axc.text(C["u0"] + 0.1, C["v1"] + 1.15, f"tan = corridor at half-width w = {W1:.2f} m · green = band · dashed = seat if the edge is east",
+             fontsize=7.4, color=MUTED)
+    axc.set_xlim(C["u0"] - 0.4, C["u1"] + 2.4); axc.set_ylim(C["v1"] + 1.5, C["v0"] - 0.8); axc.set_aspect("equal"); axc.axis("off")
 
     # summary table
     axt = fig.add_axes((0.40, 0.04, 0.58, 0.29)); axt.axis("off")
@@ -271,8 +278,10 @@ def site_figure(out, ext, F, wins, rows, cfg, sw):
             axt.text(x, y, v, fontsize=9.5, color=INK, va="top", transform=axt.transAxes, fontweight="bold" if x == 0 else "normal")
     fig.text(0.02, 0.955, "All six map-derived windows meet the assumed seating criteria (nominal centre 2.05 m)",
              fontsize=15.5, fontweight="bold", color=GREEN)
-    fig.text(0.02, 0.915, "Windows A–F drawn from LandsD iB1000 sheet T11-SW-10C by one stated rule. Orange = 2.0 × 1.0 m seat at the nominal 2.05 m; blue = suggested walking edge "
-             "(window side nearest the garden boundary).", fontsize=9.3, color=MUTED)
-    fig.text(0.02, 0.885, f"Pass = 0 m² in the corridor AND ≥ {cfg['s_pct']:.0f} % of the seat in the band w + {C1:.2f} to w + {C2:.2f} m, for w = 0.75 / 1.00 / 1.50 m. "
-             "Limit: the walking edge is suggested from the map, not observed.", fontsize=9.3, color=INK)
+    fig.text(0.02, 0.918, "Windows A–F drawn from LandsD iB1000 sheet T11-SW-10C by one stated rule (A's 14.0 m side is the 14 m search-box limit, not the site's).",
+             fontsize=9.3, color=MUTED)
+    fig.text(0.02, 0.893, "Orange = 2.0 × 1.0 m seat, centre 2.05 m from the walking edge. Blue = suggested walking edge: the window side nearest the garden boundary, not observed.",
+             fontsize=9.3, color=MUTED)
+    fig.text(0.02, 0.868, f"Pass = no seat area in the corridor (0 to half-width w from the edge) AND ≥ s = {cfg['s_pct']:.0f} % of the seat in the band w + {C1:.2f} to w + {C2:.2f} m; "
+             "w = 0.75 / 1.00 / 1.50 m.", fontsize=9.3, color=INK)
     fig.savefig(out / "fig_site_windows.png", dpi=200); plt.close(fig)
