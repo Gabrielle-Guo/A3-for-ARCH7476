@@ -90,7 +90,7 @@ Edit `inputs/config.json` or `inputs/variants.csv` and run again. The internal c
 
 ## Limits
 
-The A3 and window-size tests use schematic geometry in local metres. The site step uses LandsD iB1000 map lines; it cannot tell planting from paving, so every closed mapped shape is treated as not clear, and the window outlines should be checked on site. The walking edge (suggested from the map, not observed), w, c₁, c₂ and s are assumptions. The sources in `SOURCES.md` support placing a seat at the edge and in view of movement; they do not give these distances. Nothing here measures pedestrian flow, short stays or comfort.
+The A3 and window-size tests use schematic geometry in local metres. The site step uses LandsD iB1000 map lines; it cannot tell planting from paving, so every closed mapped shape is treated as not clear; the author checked the window outlines against the drawing and on site (18 Dec 2026): no change. The walking edge (suggested from the map, not observed), w, c₁, c₂ and s are assumptions. The sources in `SOURCES.md` support placing a seat at the edge and in view of movement; they do not give these distances. Nothing here measures pedestrian flow, short stays or comfort.
 
 ## AI-assisted disclosure
 

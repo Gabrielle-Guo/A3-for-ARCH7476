@@ -7,11 +7,11 @@ Status labels follow the Week 11 evidence trace: Supported as stated · Needs na
 | Input | Source | Dates | Status |
 |---|---|---|---|
 | Garden boundary and mapped lines (paths, planters, structures, lift, elevated walkway) | Lands Department, HKSAR, iB1000 digital topographic map, sheet **T11-SW-10C**, DXF (open data, [DATA.GOV.HK](https://data.gov.hk/en-data/dataset/hk-landsd-openmap-development-hkms-digital-b1k)). Garden area extracted to `inputs/ib1000_garden_extract.json` with `tools/extract_ib1000.py` | Revision 2026-09-27; downloaded by the author 2026-12-01 | Site data (mapped, not surveyed) |
-| Windows A–F (outlines) | **Drawn by the workflow, not by hand**: `a3src/a4_site_windows.py` applies one rule to the iB1000 extract (largest clear rectangle, ≥ 0.30 m from every mapped line and inside the garden, within a 14 m box centred on each A2 candidate point). Rule and code written with AI assistance (Claude, 1 Dec 2026); outlines to be checked by the author against the drawing and on site. Exported as `outputs/a4_windows_AF.dxf` / `.geojson` (EPSG:2326) | 2026-12-01 | Derived from site data; candidate points are the author's A2 choice |
+| Windows A–F (outlines) | **Drawn by the workflow, not by hand**: `a3src/a4_site_windows.py` applies one rule to the iB1000 extract (largest clear rectangle, ≥ 0.30 m from every mapped line and inside the garden, within a 14 m box centred on each A2 candidate point). Rule and code written with AI assistance (Claude, 1 Dec 2026); outlines checked by the author against the drawing and on site (18 Dec 2026): no change. Exported as `outputs/a4_windows_AF.dxf` / `.geojson` (EPSG:2326) | 2026-12-01 | Derived from site data; candidate points are the author's A2 choice |
 | A2 candidate points A–F | Author's A2 map (Part 1), circle centres read as fractions of the garden extent (`inputs/config.json`) | A2, Oct 2026 | Design choice |
 | Location | OpenStreetMap way 27059126, Harbour Road Garden (https://www.openstreetmap.org/way/27059126, © OpenStreetMap contributors, ODbL); used in A2/A3 for location only | — | Provenance |
 
-Mapped iB1000 lines do not say which enclosed areas are planting and which are paving. Every closed mapped shape is therefore treated as not clear. The window outlines should be checked on site.
+Mapped iB1000 lines do not say which enclosed areas are planting and which are paving. Every closed mapped shape is therefore treated as not clear. The author checked the window outlines against the drawing and on site (18 Dec 2026): no change.
 
 ## 2. Assumptions used by the code
 
