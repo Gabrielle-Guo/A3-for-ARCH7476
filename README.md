@@ -107,6 +107,6 @@ The A3 and window-size tests use schematic geometry in local metres. The site st
 
 ## AI-assisted disclosure
 
-AI assisted with the tooling: workflow code, the notebook, checks, figures, the window-drawing rule's code and these documents (ChatGPT, 13 Nov 2026; Claude, 15–17 and 26 Nov, 1 Dec 2026). The design assumptions, thresholds and placement judgment are the author's. See `AI_PROMPT_LOG.md`.
+AI (ChatGPT, 13 Nov 2026; Claude, 15 Nov – 3 Dec 2026) was used mainly for Python coding (workflow, checks, figures, notebook and the window-drawing rule), for setting up this GitHub repository and the Colab notebook, for the clean-copy reruns (run kinds 1 and 2 in `VERIFICATION.md`), and for some changes to the documents and package pages. The author downloaded and supplied the site data (LandsD iB1000 DXF), checked the window outlines on site, checked every source locator, and made the design decisions: Window C, the assumptions and thresholds, and the placement judgement. Full record of every prompt and check: `AI_PROMPT_LOG.md`.
 
 Base map: Lands Department, HKSAR, iB1000 (open data via DATA.GOV.HK). Location reference © OpenStreetMap contributors (ODbL).
