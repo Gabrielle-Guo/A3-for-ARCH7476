@@ -73,6 +73,19 @@ The GitHub repository also holds `Window_C_Peer_Run.ipynb` and `Window_C_Peer_Ru
 
 Python 3.13.18 · numpy 2.5.3 · matplotlib 3.11.2 · Linux x86_64, 1 Dec 2026 (`outputs/versions.txt`). Colab prints its own versions in section 1. Results are compared with a tolerance of 0.01, so other recent versions reproduce the same tables.
 
+## Rerun record
+
+Full table with versions: `VERIFICATION.md`, "Recorded runs".
+
+| Who | Date | Where | Result |
+|---|---|---|---|
+| Author | 1 Dec 2026 | Google Colab (Option A) | 51 of 51 PASS · REPRODUCED |
+| Di Zhang (peer) | 18 Dec 2026 | Own machine (README only) | ALL CHECKS PASS |
+| Haoran Zhang (peer, PhD student) | 20 Dec 2026 | Own machine (README only) | ALL CHECKS PASS |
+| Ji Rui (peer, PhD student) | 21 Dec 2026 | Own machine (README only) | ALL CHECKS PASS |
+
+Code and inputs have not changed since commit 649e427, so the three peer reruns used the same code as the submitted version. The author's Colab run used commit bdf379d, which differs only in `a3src/figures.py` (figure labels and layout); the checks and tables are the same.
+
 ## Results under the default assumptions
 
 - A3, 6 × 6 m, east edge, w = 1.00 m: S1 80 %, S2 60 %, S4 15 %, S3/S5/S6 0 %. No placement passes all 36 conditions.

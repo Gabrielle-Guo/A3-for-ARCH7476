@@ -16,7 +16,7 @@ What the counts mean: the 36 and 504 rows are single evaluations (one placement,
 
 ## Recorded runs
 
-Three kinds of run are kept apart. Only the third is independent of Claude's environment; the peer row records that someone else has rerun it.
+Three kinds of run are kept apart. Only the third is independent of Claude's environment; the peer rows record that three other people have rerun it.
 
 | Kind | Date | Where | Version | Result |
 |---|---|---|---|---|
@@ -26,6 +26,10 @@ Three kinds of run are kept apart. Only the third is independent of Claude's env
 | 2. Clean copy of the **public** version (Claude) | after the final push | same procedure | final commit | recorded in the package's Capsule page |
 | 3. Independent environment (author) | 1 Dec 2026, 08:43 UTC | Google Colab, author's account, README Option A; Python 3.13.18, numpy 2.4.6, matplotlib 3.10.0 | public, commit bdf379d (code embedded in the notebook) | 51 of 51 PASS · REPRODUCED. Notebook saved with outputs: `runs/colab_run_2026-12-01_author.ipynb` |
 | 3. Independent (peer) | 18 Dec 2026 | Di Zhang, peer's own machine, README only | public, commit 649e427 | ALL CHECKS PASS |
+| 3. Independent (peer) | 20 Dec 2026 | Haoran Zhang (PhD student), peer's own machine, README only | public, commit ba878e2 | ALL CHECKS PASS |
+| 3. Independent (peer) | 21 Dec 2026 | Ji Rui (PhD student), peer's own machine, README only | public, commit ba878e2 | ALL CHECKS PASS |
+
+Code and inputs are unchanged since commit 649e427; later commits change documentation only (`git diff 649e427 HEAD -- a3src inputs reference run_all.py check_reproduction.py a3_seat_C.ipynb` is empty). The three peer reruns therefore ran the same code as the submitted version.
 
 Earlier runs (26 Nov 2026, before the site step) gave 39 of 39 PASS in the same three settings of kind 1 and 2.
 
